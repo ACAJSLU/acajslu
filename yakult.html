@@ -13,8 +13,9 @@
             --muted-text: #64748b;
             --bg-light: #f8fafc;
             --card-bg: #ffffff;
-            --accent-blue: #e0f2fe;
             --border-color: #e2e8f0;
+            --acaj-gold: #d4af37;
+            --acaj-gold-bright: #f1c40f;
         }
 
         * {
@@ -256,12 +257,41 @@
             font-weight: 800;
         }
 
+        /* Botão Voltar para ACAJ */
+        .return-acaj-wrap {
+            text-align: center;
+            margin-top: 24px;
+            margin-bottom: 16px;
+        }
+
+        .btn-acaj {
+            display: inline-block;
+            background-color: var(--navy-dark);
+            color: var(--acaj-gold-bright);
+            border: 1px solid var(--acaj-gold);
+            text-decoration: none;
+            font-family: 'Cambria', Georgia, serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            padding: 12px 24px;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(30, 41, 59, 0.14);
+            transition: background-color 0.25s ease, transform 0.2s ease, color 0.25s ease;
+        }
+
+        .btn-acaj:hover {
+            background-color: #334155;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
         /* --- RODAPÉ --- */
         .site-footer {
             background-color: var(--navy-dark);
             color: #e2e8f0;
             text-align: center;
-            padding: 36px 20px;
+            padding: 36px 20px 64px;
             border-top: 4px solid var(--yakult-red);
             margin-top: auto;
         }
@@ -288,7 +318,7 @@
 
         .footer-disclaimer {
             max-width: 720px;
-            margin: 18px auto 0;
+            margin: 18px auto 28px;
             padding-top: 16px;
             border-top: 1px solid #334155;
             font-size: 12.5px;
@@ -391,6 +421,11 @@
             </div>
         </section>
 
+        <!-- BOTÃO PARA VOLTAR AO SITE ACAJ -->
+        <div class="return-acaj-wrap">
+            <a href="https://www.acajslu.com.br" class="btn-acaj">← Voltar para ACAJ Sociedade Limitada</a>
+        </div>
+
     </main>
 
     <!-- RODAPÉ -->
@@ -402,6 +437,7 @@
         <p class="footer-disclaimer">
             Este website é mantido por um consultor independente. Yakult é uma marca registrada de sua respectiva empresa.
         </p>
+
     </footer>
 
 </body>
