@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre | Consultor Junior - Yakult</title>
+    <style>
+        :root {
+            --yakult-red: #d91e2a;
+            --yakult-red-dark: #b01520;
+            --navy-dark: #1e293b;
+            --slate-text: #334155;
+            --muted-text: #64748b;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --acaj-gold: #d4af37;
+            --acaj-gold-bright: #f1c40f;
+            --whatsapp-green: #25d366;
+            --whatsapp-green-dark: #1ebe5d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--slate-text);
+            line-height: 1.65;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- CABEÇALHO HERO (SEM MENUS) --- */
+        .hero-header {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            border-bottom: 4px solid var(--yakult-red);
+            padding: 50px 20px 45px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .badge-consultor {
+            display: inline-block;
+            background-color: var(--yakult-red);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+
+        .hero-title {
+            font-size: clamp(32px, 5vw, 46px);
+            color: var(--navy-dark);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .hero-title span {
+            color: var(--yakult-red);
+        }
+
+        .hero-commitment {
+            font-size: clamp(16px, 2vw, 19px);
+            color: var(--navy-dark);
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .hero-quote {
+            background-color: var(--card-bg);
+            border-left: 4px solid var(--yakult-red);
+            padding: 18px 24px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            max-width: 780px;
+            margin: 0 auto;
+            font-family: 'Cambria', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(17px, 2.2vw, 20px);
+            color: var(--navy-dark);
+        }
+
+        /* --- CONTEÚDO PRINCIPAL --- */
+        .main-wrapper {
+            max-width: 1100px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .intro-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 36px 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            margin-bottom: 42px;
+        }
+
+        .premise-highlight {
+            background-color: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-left: 4px solid var(--yakult-red);
+            border-radius: 8px;
+            padding: 18px 22px;
+            font-size: 18px;
+            color: var(--navy-dark);
+        }
+
+        .premise-highlight strong {
+            color: var(--yakult-red-dark);
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .pillar-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--yakult-red);
+            border-radius: 10px;
+            padding: 28px 26px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+        }
+
+        .pillar-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .pillar-tag {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--yakult-red);
+            margin-bottom: 6px;
+        }
+
+        .pillar-card h2 {
+            font-size: 22px;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pillar-subtitle {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+        }
+
+        .pillar-card p {
+            font-size: 16px;
+            color: var(--slate-text);
+            margin-bottom: 14px;
+        }
+
+        .pillar-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .science-points {
+            list-style: none;
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-top: 14px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .science-points li {
+            font-size: 15.5px;
+            color: var(--slate-text);
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .science-points li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--yakult-red);
+            font-weight: 800;
+        }
+
+        .science-points li strong {
+            color: var(--navy-dark);
+        }
+
+        /* --- SEÇÃO DE ENCERRAMENTO E CHAMADA PARA AÇÃO (CTA WHATSAPP) --- */
+        .closing-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 36px 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        .closing-quote {
+            font-family: 'Cambria', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(18px, 2.2vw, 21px);
+            color: var(--navy-dark);
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--yakult-red);
+            border-radius: 0 8px 8px 0;
+            padding: 18px 24px;
+            margin-bottom: 28px;
+            text-align: left;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #fff1f2 0%, #f8fafc 100%);
+            border: 1px solid #fecdd3;
+            border-top: 4px solid var(--yakult-red);
+            border-radius: 10px;
+            padding: 32px 26px;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .cta-question {
+            font-size: clamp(20px, 2.6vw, 25px);
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+        }
+
+        .cta-description {
+            font-size: 17px;
+            color: var(--slate-text);
+            max-width: 680px;
+            margin: 0 auto 16px;
+        }
+
+        .cta-promise {
+            font-family: 'Cambria', Georgia, serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--yakult-red-dark);
+            margin-bottom: 24px;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--whatsapp-green);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(37, 211, 102, 0.45);
+        }
+
+        .btn-whatsapp svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        /* Botão Voltar para ACAJ */
+        .return-acaj-wrap {
+            text-align: center;
+            margin-top: 28px;
+            margin-bottom: 16px;
+        }
+
+        .btn-acaj {
+            display: inline-block;
+            background-color: var(--navy-dark);
+            color: var(--acaj-gold-bright);
+            border: 1px solid var(--acaj-gold);
+            text-decoration: none;
+            font-family: 'Cambria', Georgia, serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            padding: 12px 24px;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(30, 41, 59, 0.14);
+            transition: background-color 0.25s ease, transform 0.2s ease, color 0.25s ease;
+        }
+
+        .btn-acaj:hover {
+            background-color: #334155;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* --- RODAPÉ --- */
+        .site-footer {
+            background-color: var(--navy-dark);
+            color: #e2e8f0;
+            text-align: center;
+            padding: 36px 20px 64px;
+            border-top: 4px solid var(--yakult-red);
+            margin-top: auto;
+        }
+
+        .footer-brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .footer-tagline {
+            color: #fca5a5;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-info {
+            font-size: 14px;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .footer-disclaimer {
+            max-width: 720px;
+            margin: 18px auto 28px;
+            padding-top: 16px;
+            border-top: 1px solid #334155;
+            font-size: 12.5px;
+            color: #94a3b8;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 900px) {
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-card,
+            .closing-card {
+                padding: 26px 20px;
+            }
+
+            .cta-box {
+                padding: 24px 18px;
+            }
+
+            .btn-whatsapp {
+                width: 100%;
+                padding: 14px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO PRINCIPAL (SEM MENUS) -->
+    <header class="hero-header">
+        <div class="hero-container">
+            <span class="badge-consultor">Sobre • Yakult</span>
+            <h1 class="hero-title">Atendimento Consultivo e <span>Educação para Saúde</span></h1>
+            <p class="hero-commitment">Compromisso com a Qualidade de Vida da Sua Família</p>
+            <blockquote class="hero-quote">
+                “Promovendo Saúde Diária e Bem-Estar Através da Ponte entre a Ciência dos Probióticos e Você.”
+            </blockquote>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-wrapper">
+
+        <!-- PREMISSA FUNDAMENTAL -->
+        <section class="intro-card" aria-labelledby="titulo-premissa">
+            <div id="titulo-premissa" class="premise-highlight">
+                <strong>Premissa Fundamental:</strong> Alimentos fermentados de alta densidade biológica.
+            </div>
+        </section>
+
+        <!-- PILARES DA CONSULTORIA E CIÊNCIA -->
+        <section class="pillars-grid" aria-label="Pilares da consultoria e ciência">
+
+            <!-- EDUCAÇÃO E SAÚDE -->
+            <article class="pillar-card">
+                <span class="pillar-tag">Constância e Orientação</span>
+                <h2>Educação e Saúde</h2>
+                <p class="pillar-subtitle">Por que o consumo diário e contínuo importa?</p>
+                <p>A consultoria orienta o cliente consumidor sobre como e por que o consumo diário contínuo de probióticos é necessário para obter benefícios reais para a flora intestinal.</p>
+                <p>A constância é o verdadeiro segredo para alcançar e manter o equilíbrio do organismo a longo prazo.</p>
+            </article>
+
+            <!-- CIÊNCIA DA VIDA -->
+            <article class="pillar-card">
+                <span class="pillar-tag">Pesquisa e Acessibilidade</span>
+                <h2>Ciência da Vida</h2>
+                <p>A Yakult contribui para uma vida saudável e alegre das pessoas do mundo inteiro, com base em pesquisas contínuas da Ciência da Vida - garantindo boa saúde a um preço acessível a todos.</p>
+            </article>
+
+            <!-- INOVAÇÃO E TECNOLOGIA -->
+            <article class="pillar-card full-width">
+                <span class="pillar-tag">Biotecnologia e Proteção Intestinal</span>
+                <h2>Inovação e Tecnologia</h2>
+                <p class="pillar-subtitle">Liderança no Mercado de Alimentos Funcionais</p>
+                <p>O leite fermentado está posicionado no centro das tendências globais de saúde. A Yakult possui um roadmap claro de sustentabilidade (com a meta Net Zero até 2050), migrando de uma empresa de bebidas para uma gigante de saúde e biotecnologia.</p>
+                <p>A Yakult atua numa frente vital: Impedir que alimentos processados e ultraprocessados destruam nosso corpo. Alimentos empobrecidos e industrializados não são apenas “pobres em vitaminas”; eles contém conservantes, corantes, emulsionantes e excesso de açúcares/gorduras.</p>
+
+                <ul class="science-points">
+                    <li>
+                        <strong>O Efeito do Alimento Ruim:</strong> Essas substâncias agridem a mucosa intestinal, criando micro inflamações e deixando o intestino “vazado” (permeabilidade intestinal). Isso permite que toxinas e fragmentos de bactérias ruins caiam na corrente sanguínea, gerando cansaço, alergias, dores de cabeça e inflamações crônicas.
+                    </li>
+                    <li>
+                        <strong>O Papel do Yakult:</strong> Mesmo que o alimento não traga vitaminas, o L. casei Shirota Yakult produz ácido lático, ocupa o espaço das bactérias nocivas e mantém a parede do intestino fechada e protegida. Ele funciona como um escudo contra a agressão da comida ruim, reduzindo o dano celular no organismo.
+                    </li>
+                </ul>
+            </article>
+
+            <!-- PONTE ENTRE CIÊNCIA E CONSUMIDOR -->
+            <article class="pillar-card">
+                <span class="pillar-tag">Atendimento Humanizado</span>
+                <h2>Ponte entre Ciência e Consumidor</h2>
+                <p>Atuamos na ponte entre Ciência dos Probióticos e o Consumidor - orientado a comunidade médica de um lado e prestando um atendimento consultivo e humanizado do outro.</p>
+            </article>
+
+            <!-- VÍNCULO DE CONFIANÇA -->
+            <article class="pillar-card">
+                <span class="pillar-tag">Relação Consultiva</span>
+                <h2>Vínculo de Confiança</h2>
+                <p>Este website reflete nossa relação consultiva: mostramos a função exata de cada produto para atender a necessidade específica de cada membro da sua família, criando um laço duradouro de confiança e alegria.</p>
+            </article>
+
+        </section>
+
+        <!-- ENCERRAMENTO E CHAMADA PARA AÇÃO (WHATSAPP) -->
+        <section class="closing-card" aria-label="Visão e contato">
+            <blockquote class="closing-quote">
+                “A Yakult está na vanguarda da tecnologia mundial, antecipando tendências que no futuro vão moldar a forma como cuidamos da saúde preventiva em casa”
+            </blockquote>
+
+            <div class="cta-box">
+                <h2 class="cta-question">Quer entender qual o melhor produto para a sua rotina?</h2>
+                <p class="cta-description">
+                    Entre em contato diretamente comigo para tirar dúvidas sobre imunidade, saúde digestiva e o consumo ideal para você e sua família.
+                </p>
+                <p class="cta-promise">Invista hoje no seu futuro saudável</p>
+
+                <a href="https://wa.me/5511950640669?text=Ol%C3%A1%2C%20Consultor%20Junior!%20Gostaria%20de%20tirar%20d%C3%BAvidas%20sobre%20os%20produtos%20Yakult%20e%20qual%20o%20ideal%20para%20a%20minha%20rotina." 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="btn-whatsapp">
+                    <svg viewBox="0 0 32 32" aria-hidden="true">
+                        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.712 6.404L3.2 28.8l6.56-1.72a12.74 12.74 0 0 0 6.244 1.624h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.344h-.004a10.59 10.59 0 0 1-5.402-1.48l-.388-.23-3.892 1.02 1.04-3.794-.252-.402a10.566 10.566 0 0 1-1.624-5.654c0-5.854 4.764-10.618 10.624-10.618 2.836 0 5.502 1.106 7.506 3.112a10.553 10.553 0 0 1 3.11 7.51c0 5.856-4.766 10.536-10.718 10.536zm5.826-7.956c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.506-.16-.718.16-.214.32-.826 1.038-1.012 1.252-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.586-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.054-.4-.026-.56-.08-.16-.718-1.732-.984-2.37-.26-.622-.524-.538-.718-.548l-.612-.01c-.214 0-.56.08-.852.4-.292.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.328 1.356.526 1.82.672.766.244 1.462.21 2.012.128.614-.092 1.89-.772 2.156-1.518.266-.746.266-1.384.186-1.518-.08-.132-.292-.212-.612-.372z"/>
+                    </svg>
+                    Falar com o Consultor Junior no WhatsApp
+                </a>
+            </div>
+        </section>
+
+        <!-- BOTÃO PARA VOLTAR AO SITE ACAJ -->
+        <div class="return-acaj-wrap">
+            <a href="https://www.acajslu.com.br" class="btn-acaj">← Voltar para ACAJ Sociedade Limitada</a>
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer">
+        <p class="footer-brand">Consultor Junior</p>
+        <p class="footer-tagline">Yakult - Saúde Global em Harmonia</p>
+        <p class="footer-info">©2026 Consultor Junior Yakult — Todos os direitos reservados</p>
+        <p class="footer-info">Atendimento especializado e consultoria de saúde preventiva</p>
+        <p class="footer-disclaimer">
+            Este website é mantido por um consultor independente. Yakult é uma marca registrada de sua respectiva empresa.
+        </p>
+
+    </footer>
+
+</body>
+</html>
