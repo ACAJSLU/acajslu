@@ -375,7 +375,7 @@
             background-color: var(--navy-dark);
             color: #e2e8f0;
             text-align: center;
-            padding: 36px 20px 64px;
+            padding: 36px 20px 40px;
             border-top: 4px solid var(--yakult-red);
             margin-top: auto;
         }
@@ -402,11 +402,33 @@
 
         .footer-disclaimer {
             max-width: 720px;
-            margin: 18px auto 28px;
+            margin: 18px auto 20px;
             padding-top: 16px;
             border-top: 1px solid #334155;
             font-size: 12.5px;
             color: #94a3b8;
+        }
+
+        /* Logotipo discreto da empresa principal no final */
+        .footer-acaj-logo-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.75;
+            transition: opacity 0.25s ease, transform 0.2s ease;
+            text-decoration: none;
+        }
+
+        .footer-acaj-logo-link:hover,
+        .footer-acaj-logo-link:focus {
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        .footer-acaj-logo {
+            width: 34px;
+            height: auto;
+            display: block;
         }
 
         /* --- RESPONSIVIDADE --- */
@@ -517,11 +539,6 @@
             </div>
         </section>
 
-        <!-- BOTÃO PARA VOLTAR AO SITE ACAJ -->
-        <div class="return-acaj-wrap">
-            <a href="https://www.acajslu.com.br" class="btn-acaj">← Voltar para ACAJ Sociedade Limitada</a>
-        </div>
-
     </main>
 
     <!-- RODAPÉ -->
@@ -534,6 +551,13 @@
             Este website é mantido por um consultor independente. Yakult é uma marca registrada de sua respectiva empresa.
         </p>
 
+        <a href="https://www.acajslu.com.br"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="footer-acaj-logo-link"
+           title="ACAJ Sociedade Limitada Unipessoal (www.acajslu.com.br)">
+            <img src="Logotipo - ACAJ.png" alt="Logotipo ACAJ SLU" class="footer-acaj-logo">
+        </a>
     </footer>
 
 </body>
