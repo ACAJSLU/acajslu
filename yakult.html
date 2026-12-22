@@ -99,6 +99,8 @@
             margin: 0 auto;
             display: flex;
             justify-content: center;
+            position: relative;
+            z-index: 20;
         }
 
         .hero-nav-list {
@@ -107,7 +109,11 @@
             align-items: center;
         }
 
-        .hero-nav-list a {
+        .has-submenu {
+            position: relative;
+        }
+
+        .hero-nav-list > li > a {
             display: block;
             background-color: var(--navy-dark);
             color: #ffffff;
@@ -121,7 +127,52 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        .hero-nav-list a:hover {
+        .has-submenu > a::after {
+            content: " ▾";
+            font-size: 11px;
+        }
+
+        .hero-nav-list > li > a:hover,
+        .has-submenu:focus-within > a {
+            background-color: var(--yakult-red);
+            color: #ffffff;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 180px;
+            list-style: none;
+            background-color: var(--navy-dark);
+            border-top: 3px solid var(--yakult-red);
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.18);
+            overflow: hidden;
+        }
+
+        .has-submenu:hover .submenu,
+        .has-submenu:focus-within .submenu {
+            display: block;
+        }
+
+        .submenu li a {
+            display: block;
+            padding: 11px 20px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            text-align: center;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .submenu li a:hover,
+        .submenu li a:focus {
             background-color: var(--yakult-red);
             color: #ffffff;
         }
@@ -391,7 +442,12 @@
         <!-- BARRA DE NAVEGAÇÃO LOGO ACIMA DA BARRA VERMELHA -->
         <nav class="hero-nav" aria-label="Menu de navegação">
             <ul class="hero-nav-list">
-                <li><a href="sobre.html" target="_blank" rel="noopener noreferrer">Sobre</a></li>
+                <li class="has-submenu">
+                    <a href="index.html" aria-haspopup="true" aria-expanded="false">Home</a>
+                    <ul class="submenu" aria-label="Submenu Home">
+                        <li><a href="sobre.html" target="_blank" rel="noopener noreferrer">Sobre</a></li>
+                    </ul>
+                </li>
             </ul>
         </nav>
     </header>
