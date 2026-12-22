@@ -107,6 +107,7 @@
             list-style: none;
             display: flex;
             align-items: center;
+            gap: 6px;
         }
 
         .has-submenu {
@@ -144,7 +145,7 @@
             top: 100%;
             left: 50%;
             transform: translateX(-50%);
-            min-width: 180px;
+            min-width: 210px;
             list-style: none;
             background-color: var(--navy-dark);
             border-top: 3px solid var(--yakult-red);
@@ -468,6 +469,14 @@
                     <a href="yakult.html" aria-haspopup="true" aria-expanded="false">Home</a>
                     <ul class="submenu" aria-label="Submenu Home">
                         <li><a href="sobre.html" target="_blank" rel="noopener noreferrer">Sobre</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="#" aria-haspopup="true" aria-expanded="false">Benefícios</a>
+                    <ul class="submenu" aria-label="Submenu Benefícios">
+                        <li><a href="#">Submenu 1</a></li>
+                        <li><a href="#">Submenu 2</a></li>
+                        <li><a href="#">Submenu 3</a></li>
                     </ul>
                 </li>
             </ul>
